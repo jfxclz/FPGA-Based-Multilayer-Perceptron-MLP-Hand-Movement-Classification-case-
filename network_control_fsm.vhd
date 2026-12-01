@@ -44,7 +44,7 @@ entity network_control_fsm is
            weight_select : out STD_LOGIC_VECTOR (1 downto 0);
            layer_ok : out STD_LOGIC;
            ok : out STD_LOGIC;
-           s_fin : out STD_LOGIC);
+           s_f_end : out STD_LOGIC);
 end network_control_fsm;
 
 architecture Behavioral of network_control_fsm is
@@ -112,30 +112,30 @@ begin
     output_logic: process(current_state)
     begin
         case current_state is
-            when LAYER1_1 =>   inc<='0'; clr<='0'; ld_reg<='0'; input_select<='0'; weight_select<="00"; layer_ok<='0'; ok<='0'; s_fin<='0';
-            when LAYER1_2 =>   inc<='0'; clr<='0'; ld_reg<='1'; input_select<='0'; weight_select<="00"; layer_ok<='0'; ok<='0'; s_fin<='0';
-            when LAYER1_4 =>   inc<='0'; clr<='0'; ld_reg<='0'; input_select<='0'; weight_select<="00"; layer_ok<='0'; ok<='0'; s_fin<='0';
-            when LAYER1_INC => inc<='1'; clr<='0'; ld_reg<='0'; input_select<='0'; weight_select<="00"; layer_ok<='0'; ok<='0'; s_fin<='0';
-            when LAYER1_RG =>  inc<='0'; clr<='0'; ld_reg<='0'; input_select<='0'; weight_select<="00"; layer_ok<='1'; ok<='0'; s_fin<='0';
-            when CLEAR_COUNT1 =>  inc<='0'; clr<='1'; ld_reg<='0'; input_select<='0'; weight_select<="00"; layer_ok<='0'; ok<='0'; s_fin<='0';
-            when LAYER2_0 =>   inc<='0'; clr<='0'; ld_reg<='0'; input_select<='1'; weight_select<="01"; layer_ok<='0'; ok<='0'; s_fin<='0';
-            when LAYER2_1 =>   inc<='0'; clr<='0'; ld_reg<='0'; input_select<='1'; weight_select<="01"; layer_ok<='0'; ok<='0'; s_fin<='0';
-            when LAYER2_2 =>   inc<='0'; clr<='0'; ld_reg<='1'; input_select<='1'; weight_select<="01"; layer_ok<='0'; ok<='0'; s_fin<='0';
-            when LAYER2_INC => inc<='1'; clr<='0'; ld_reg<='0'; input_select<='1'; weight_select<="01"; layer_ok<='0'; ok<='0'; s_fin<='0';
-            when LAYER2_3 =>   inc<='0'; clr<='0'; ld_reg<='0'; input_select<='1'; weight_select<="01"; layer_ok<='0'; ok<='0'; s_fin<='0';
-            when LAYER2_4 =>   inc<='0'; clr<='0'; ld_reg<='0'; input_select<='1'; weight_select<="01"; layer_ok<='0'; ok<='0'; s_fin<='0';
-            when LAYER2_RG =>  inc<='0'; clr<='0'; ld_reg<='0'; input_select<='1'; weight_select<="01"; layer_ok<='1'; ok<='0'; s_fin<='0';
-            when CLEAR_COUNT2 =>  inc<='0'; clr<='1'; ld_reg<='0'; input_select<='1'; weight_select<="01"; layer_ok<='0'; ok<='0'; s_fin<='0';
-            when LAYER3_0 =>   inc<='0'; clr<='0'; ld_reg<='0'; input_select<='1'; weight_select<="10"; layer_ok<='0'; ok<='0'; s_fin<='0';
-            when LAYER3_1 =>   inc<='0'; clr<='0'; ld_reg<='0'; input_select<='1'; weight_select<="10"; layer_ok<='0'; ok<='0'; s_fin<='0';
-            when LAYER3_2 =>   inc<='0'; clr<='0'; ld_reg<='0'; input_select<='1'; weight_select<="10"; layer_ok<='0'; ok<='1'; s_fin<='0';
-            when LAYER3_INC => inc<='1'; clr<='0'; ld_reg<='0'; input_select<='1'; weight_select<="10"; layer_ok<='0'; ok<='0'; s_fin<='0';
-            when LAYER3_3 =>   inc<='0'; clr<='0'; ld_reg<='0'; input_select<='1'; weight_select<="10"; layer_ok<='0'; ok<='0'; s_fin<='0';
-            when LAYER3_4 =>   inc<='0'; clr<='0'; ld_reg<='0'; input_select<='1'; weight_select<="10"; layer_ok<='0'; ok<='0'; s_fin<='0';
-            when LAYER3_RG =>  inc<='0'; clr<='0'; ld_reg<='0'; input_select<='1'; weight_select<="10"; layer_ok<='0'; ok<='0'; s_fin<='1';
-            when CLEAR_COUNT3 =>  inc<='0'; clr<='1'; ld_reg<='0'; input_select<='0'; weight_select<="10"; layer_ok<='0'; ok<='0'; s_fin<='1';
-            when FINISH =>       inc<='0'; clr<='0'; ld_reg<='0'; input_select<='0'; weight_select<="00"; layer_ok<='0'; ok<='0'; s_fin<='1';
-            when others =>    inc<='0'; clr<='0'; ld_reg<='0'; input_select<='0'; weight_select<="00"; layer_ok<='0'; ok<='0'; s_fin<='0';
+            when LAYER1_1 =>   inc<='0'; clr<='0'; ld_reg<='0'; input_select<='0'; weight_select<="00"; layer_ok<='0'; ok<='0'; s_f_end<='0';
+            when LAYER1_2 =>   inc<='0'; clr<='0'; ld_reg<='1'; input_select<='0'; weight_select<="00"; layer_ok<='0'; ok<='0'; s_f_end<='0';
+            when LAYER1_4 =>   inc<='0'; clr<='0'; ld_reg<='0'; input_select<='0'; weight_select<="00"; layer_ok<='0'; ok<='0'; s_f_end<='0';
+            when LAYER1_INC => inc<='1'; clr<='0'; ld_reg<='0'; input_select<='0'; weight_select<="00"; layer_ok<='0'; ok<='0'; s_f_end<='0';
+            when LAYER1_RG =>  inc<='0'; clr<='0'; ld_reg<='0'; input_select<='0'; weight_select<="00"; layer_ok<='1'; ok<='0'; s_f_end<='0';
+            when CLEAR_COUNT1 =>  inc<='0'; clr<='1'; ld_reg<='0'; input_select<='0'; weight_select<="00"; layer_ok<='0'; ok<='0'; s_f_end<='0';
+            when LAYER2_0 =>   inc<='0'; clr<='0'; ld_reg<='0'; input_select<='1'; weight_select<="01"; layer_ok<='0'; ok<='0'; s_f_end<='0';
+            when LAYER2_1 =>   inc<='0'; clr<='0'; ld_reg<='0'; input_select<='1'; weight_select<="01"; layer_ok<='0'; ok<='0'; s_f_end<='0';
+            when LAYER2_2 =>   inc<='0'; clr<='0'; ld_reg<='1'; input_select<='1'; weight_select<="01"; layer_ok<='0'; ok<='0'; s_f_end<='0';
+            when LAYER2_INC => inc<='1'; clr<='0'; ld_reg<='0'; input_select<='1'; weight_select<="01"; layer_ok<='0'; ok<='0'; s_f_end<='0';
+            when LAYER2_3 =>   inc<='0'; clr<='0'; ld_reg<='0'; input_select<='1'; weight_select<="01"; layer_ok<='0'; ok<='0'; s_f_end<='0';
+            when LAYER2_4 =>   inc<='0'; clr<='0'; ld_reg<='0'; input_select<='1'; weight_select<="01"; layer_ok<='0'; ok<='0'; s_f_end<='0';
+            when LAYER2_RG =>  inc<='0'; clr<='0'; ld_reg<='0'; input_select<='1'; weight_select<="01"; layer_ok<='1'; ok<='0'; s_f_end<='0';
+            when CLEAR_COUNT2 =>  inc<='0'; clr<='1'; ld_reg<='0'; input_select<='1'; weight_select<="01"; layer_ok<='0'; ok<='0'; s_f_end<='0';
+            when LAYER3_0 =>   inc<='0'; clr<='0'; ld_reg<='0'; input_select<='1'; weight_select<="10"; layer_ok<='0'; ok<='0'; s_f_end<='0';
+            when LAYER3_1 =>   inc<='0'; clr<='0'; ld_reg<='0'; input_select<='1'; weight_select<="10"; layer_ok<='0'; ok<='0'; s_f_end<='0';
+            when LAYER3_2 =>   inc<='0'; clr<='0'; ld_reg<='0'; input_select<='1'; weight_select<="10"; layer_ok<='0'; ok<='1'; s_f_end<='0';
+            when LAYER3_INC => inc<='1'; clr<='0'; ld_reg<='0'; input_select<='1'; weight_select<="10"; layer_ok<='0'; ok<='0'; s_f_end<='0';
+            when LAYER3_3 =>   inc<='0'; clr<='0'; ld_reg<='0'; input_select<='1'; weight_select<="10"; layer_ok<='0'; ok<='0'; s_f_end<='0';
+            when LAYER3_4 =>   inc<='0'; clr<='0'; ld_reg<='0'; input_select<='1'; weight_select<="10"; layer_ok<='0'; ok<='0'; s_f_end<='0';
+            when LAYER3_RG =>  inc<='0'; clr<='0'; ld_reg<='0'; input_select<='1'; weight_select<="10"; layer_ok<='0'; ok<='0'; s_f_end<='1';
+            when CLEAR_COUNT3 =>  inc<='0'; clr<='1'; ld_reg<='0'; input_select<='0'; weight_select<="10"; layer_ok<='0'; ok<='0'; s_f_end<='1';
+            when FINISH =>       inc<='0'; clr<='0'; ld_reg<='0'; input_select<='0'; weight_select<="00"; layer_ok<='0'; ok<='0'; s_f_end<='1';
+            when others =>    inc<='0'; clr<='0'; ld_reg<='0'; input_select<='0'; weight_select<="00"; layer_ok<='0'; ok<='0'; s_f_end<='0';
         end case;
     end process;
 
