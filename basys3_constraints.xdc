@@ -75,7 +75,7 @@ set_property PACKAGE_PIN V3 [get_ports {y[9]}]
 #set_property PACKAGE_PIN P1 [get_ports {led[14]}]					
 	#set_property IOSTANDARD LVCMOS33 [get_ports {led[14]}]
 set_property PACKAGE_PIN L1 [get_ports fin]					
-	set_property IOSTANDARD LVCMOS33 [get_ports fin]
+	set_property IOSTANDARD LVCMOS33 [get_ports f_end]
 	
 	
 ## 7-segment display
