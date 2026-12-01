@@ -38,7 +38,7 @@ entity mlp is
            rst : in STD_LOGIC;
            start : in STD_LOGIC;
            x : in STD_LOGIC_VECTOR (6 downto 0);
-           fin : out STD_LOGIC;
+           f_end : out STD_LOGIC;
            y : out STD_LOGIC_VECTOR (9 downto 0));
 end mlp;
 
@@ -108,7 +108,7 @@ architecture Behavioral of mlp is
            weight_select : out STD_LOGIC_VECTOR (1 downto 0);
            layer_ok : out STD_LOGIC;
            ok : out STD_LOGIC;
-           s_fin : out STD_LOGIC);
+           s_f_end : out STD_LOGIC);
     end component;
     
     component flag_counter is
@@ -640,7 +640,7 @@ architecture Behavioral of mlp is
     signal w_weight_select : STD_LOGIC_VECTOR (1 downto 0);
     signal w_layer_ok : STD_LOGIC;
     signal w_ok : STD_LOGIC;
-    signal w_fin : STD_LOGIC;
+    signal w_f_end : STD_LOGIC;
      
 -------------------------contador
     signal w_cta : STD_LOGIC_VECTOR (6 downto 0);
@@ -1290,18 +1290,20 @@ architecture Behavioral of mlp is
     signal w_start : STD_LOGIC;
 --    signal w_einc : STD_LOGIC;
 --    signal w_edec : STD_LOGIC;
-    signal w_rest_fin : STD_LOGIC;
- ----------------------------------------------------------------------   
+    signal w_rest_f_end : STD_LOGIC;
+--    signal y_int : STD_LOGIC_VECTOR (9 downto 0);
+--    signal x_int : STD_LOGIC_VECTOR (6 downto 0);
+ ----------------------------------------------------------------------------------------------------------------------------
 begin
     rst_neg <=rst;
-    w_rest_fin <= rst or w_fin;
+    w_rest_f_end <= rst or w_f_end;
 
-    CLK_GEN: clock_generator generic map(n=>5, lim=>1) Port map( 
+    CLK_GEN: clock_generator generic map(n=>16, lim=>1) Port map( 
     clk => clk,
     rst => rst,
     clk_out => clk_int);
 
-    
+    --clk_int<=clk;
     U0_3: debouncer generic map(n=>20, lim=>9999) 
     Port map( 
     clk => clk_int,
@@ -1309,6 +1311,7 @@ begin
     button => start,
     debounced_button => w_start);
     
+--   x_int <= "000"&x;
     U1: input_rom PORT map(
     clka => clk_int,
     rsta => rst_neg,
@@ -1330,7 +1333,7 @@ begin
     weight_select => w_weight_select,
     layer_ok => w_layer_ok,
     ok => w_ok,
-    s_fin => w_fin);
+    s_f_end => w_f_end);
     
     U3: flag_counter Port map( 
     clk => clk_int,
@@ -1886,7 +1889,7 @@ begin
     
     U13: register_bank Port map( 
     clk => clk_int,
-    rst => w_rest_fin,
+    rst => w_rest_f_end,
     ld => w_ld_reg,
     add => w_cta,
     d => w_relu(23 downto 8),
@@ -1903,7 +1906,7 @@ begin
 
     U14: previous_register_bank Port map( 
     clk => clk_int,
-    rst => w_rest_fin,
+    rst => w_rest_f_end,
     ld => w_layer_ok,
     d0 => w_ra1, d1 => w_ra2, d2 => w_ra3, d3 => w_ra4, d4 => w_ra5, d5 => w_ra6, d6 => w_ra7, d7 => w_ra8, d8 => w_ra9, d9 => w_ra10,
     d10 => w_ra11, d11 => w_ra12, d12 => w_ra13, d13 => w_ra14, d14 => w_ra15, d15 => w_ra16, d16 => w_ra17, d17 => w_ra18, d18 => w_ra19, d19 => w_ra20,
@@ -1944,7 +1947,7 @@ begin
     r9 => w_rs10);
     
     U16: max_finder Port map( 
-    start => w_fin,
+    start => w_f_end,
     x0 => w_rs1,
     x1 => w_rs2,
     x2 => w_rs3,
@@ -1957,5 +1960,7 @@ begin
     x9 => w_rs10,
     y => y);
     
-    fin <= w_fin;
+    --y<=y_int(3 downto 0);
+    
+    f_end <= w_f_end;
 end Behavioral;
