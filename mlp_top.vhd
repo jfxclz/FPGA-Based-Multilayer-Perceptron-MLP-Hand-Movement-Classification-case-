@@ -108,7 +108,7 @@ architecture Behavioral of mlp is
            weight_select : out STD_LOGIC_VECTOR (1 downto 0);
            layer_ok : out STD_LOGIC;
            ok : out STD_LOGIC;
-           s_f_end : out STD_LOGIC);
+           f_end : out STD_LOGIC);
     end component;
     
     component flag_counter is
@@ -1333,7 +1333,7 @@ begin
     weight_select => w_weight_select,
     layer_ok => w_layer_ok,
     ok => w_ok,
-    s_f_end => w_f_end);
+    f_end => w_f_end);
     
     U3: flag_counter Port map( 
     clk => clk_int,
